@@ -55,12 +55,15 @@ lib/
 ## Notifikasi (FCM)
 
 Aktif setelah menambahkan konfigurasi Firebase (tidak di-commit):
-1. Firebase Console → tambah aplikasi Android `id.my.informatikatsu.smartlms` (dan iOS) → unduh
+1. Firebase Console (proyek `smarttest-deb25`) → aplikasi Android/iOS `id.my.informatikatsu.smartlms` → unduh
    `google-services.json` ke `android/app/`, `GoogleService-Info.plist` ke `ios/Runner/`.
-2. Pasang plugin Gradle `com.google.gms.google-services` (atau `flutterfire configure`).
+   Plugin Gradle `com.google.gms.google-services` sudah terpasang dan plist sudah terdaftar di
+   `ios/Runner.xcodeproj` — tanpa berkas plist, build iOS gagal "file not found".
+2. iOS: unggah kunci APNs (.p8) di Firebase Console → Project Settings → Cloud Messaging, lalu aktifkan
+   capability **Push Notifications** dan **Background Modes → Remote notifications** di Xcode.
 3. Di server: isi `FCM_CREDENTIALS` (service account) — lihat `.env.example` repo web.
 
-Tanpa konfigurasi ini aplikasi tetap berjalan; hanya notifikasi yang nonaktif.
+Tanpa `google-services.json`, aplikasi Android tetap berjalan; hanya notifikasi yang nonaktif.
 
 ## Pengujian
 
